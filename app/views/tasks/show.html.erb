@@ -1,17 +1,21 @@
-<div class="container mt-5">
-  <h1><%= @task.title %></h1>
-  <p><%= @task.details %></p>
+<div class="container">
+  <h1 class="display-4 fw-bold"><%= @task.title %></h1>
+  <p class="lead text-muted"><%= @task.details %></p>
 
-  <p>
-    Status: <%= @task.completed ? "Completed" : "Not completed yet" %>
-  </p>
+  <div class="mb-4">
+    <span class="badge <%= @task.completed ? 'bg-success' : 'bg-secondary' %>">
+      <%= @task.completed ? "Completed" : "Not completed yet" %>
+    </span>
+  </div>
 
   <hr>
-  <div class="mt-4">
-    <%= link_to "Edit this task", edit_task_path(@task), class: "btn btn-warning" %>
-    <%= link_to "Back to list", tasks_path, class: "btn btn-link" %>
+
+  <div class="d-flex align-items-center gap-3">
+    <%= link_to "Edit this task", edit_task_path(@task), class: "btn btn-warning shadow-sm" %>
+    <%= link_to "Back to list", tasks_path, class: "btn btn-outline-primary" %>
+
+    <%= link_to "Delete", task_path(@task),
+        data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+        class: "text-danger ms-auto fw-bold text-decoration-none" %>
   </div>
-  <%= link_to "Delete", task_path(@task),
-    data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
-    class: "text-danger" %>
 </div>
